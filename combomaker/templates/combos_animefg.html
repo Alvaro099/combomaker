@@ -1,13 +1,25 @@
 {% extends "base.html" %}
 
+{% block page_title %}Combo Maker Anime Fighting Games | Notación A B C D y NumPad{% endblock %}
+{% block page_description %}Genera y exporta combos para Anime Fighting Games (BlazBlue, Under Night, Melty Blood) con botones A, B, C, D y notación numpad en PNG.{% endblock %}
+{% block page_keywords %}combo maker, anime fighting games, BlazBlue, Under Night, Melty Blood, notación A B C D, numpad notation{% endblock %}
+{% block canonical_url %}{{ site_url }}/combos/animefg{% endblock %}
+{% block og_url %}{{ site_url }}/combos/animefg{% endblock %}
+{% block twitter_url %}{{ site_url }}/combos/animefg{% endblock %}
+{% block og_title %}Combo Maker — Anime Fighting Games{% endblock %}
+{% block og_description %}Crea secuencias de combos visuales con botones A, B, C, D y flechas numpad para anime fighters.{% endblock %}
+{% block twitter_title %}Combo Maker — Anime Fighting Games{% endblock %}
+{% block twitter_description %}Generador visual de combos para Anime Fighting Games en PNG.{% endblock %}
+
 {% block content %}
 <div class="kbd-game-section" id="kbd-animefg" >
         <div class="kbd-header">
           <div class="kbd-title-row">
             <span class="kbd-game-badge">ANIME FG</span>
-            <h2 class="kbd-title">TECLADO PARA ANIME FIGHTING GAME</h2>
+            <h1 class="kbd-title">TECLADO PARA ANIME FIGHTING GAME</h1>
           </div>
         </div>
+        <p class="kbd-seo-desc">Generador visual de combos para Anime Fighting Games con botones A, B, C, D y comandos de movimiento en notación numpad.</p>
         <div class="kbd-layout" style="margin-top:1.5rem;">
           <div class="kbd-block">
             <p class="kbd-block-label">MOVIMIENTO</p>

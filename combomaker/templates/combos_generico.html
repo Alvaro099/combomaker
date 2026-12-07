@@ -1,13 +1,25 @@
 {% extends "base.html" %}
 
+{% block page_title %}Combo Maker Notación Genérica (NumPad) | Fighting Games{% endblock %}
+{% block page_description %}Genera y exporta combos con notación numpad universal (1-9, L, M, H, P, K, cancelaciones) para cualquier juego de lucha en formato PNG.{% endblock %}
+{% block page_keywords %}combo maker, notación numpad, notación fighting games, FGC, generador de combos genérico{% endblock %}
+{% block canonical_url %}{{ site_url }}/combos/generico{% endblock %}
+{% block og_url %}{{ site_url }}/combos/generico{% endblock %}
+{% block twitter_url %}{{ site_url }}/combos/generico{% endblock %}
+{% block og_title %}Combo Maker — Notación NumPad Universal{% endblock %}
+{% block og_description %}Arma tarjetas de combos en notación numpad universal listas para compartir en Discord, X y streams.{% endblock %}
+{% block twitter_title %}Combo Maker — Notación NumPad Universal{% endblock %}
+{% block twitter_description %}Generador visual de combos en notación numpad universal en PNG.{% endblock %}
+
 {% block content %}
 <div class="kbd-game-section" id="kbd-generic" >
         <div class="kbd-header">
           <div class="kbd-title-row">
             <span class="kbd-game-badge">N</span>
-            <h2 class="kbd-title">TECLADO GENERICO</h2>
+            <h1 class="kbd-title">TECLADO GENERICO</h1>
           </div>
         </div>
+        <p class="kbd-seo-desc">Generador visual de combos en notación numpad universal (1-9) compatible con cualquier Fighting Game.</p>
         <div class="kbd-layout" style="margin-top:1.5rem;">
           <div class="kbd-block">
             <p class="kbd-block-label">MOVIMIENTO</p>
