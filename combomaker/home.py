@@ -1,9 +1,26 @@
 import os
-from flask import Blueprint, Response, render_template
+from flask import Blueprint, Response, redirect, render_template
 
 bp = Blueprint('home', __name__)
 
 SITE_URL = os.environ.get('SITE_URL', 'https://combomaker-ecru.vercel.app').rstrip('/')
+SECURITY_CONTACT = os.environ.get('SECURITY_CONTACT', 'https://github.com/Alvaro099')
+
+
+@bp.route('/.well-known/security.txt')
+def security_txt():
+    content = (
+        f"Contact: {SECURITY_CONTACT}\n"
+        "Expires: 2027-12-01T23:59:59.000Z\n"
+        "Preferred-Languages: es, en\n"
+        f"Canonical: {SITE_URL}/.well-known/security.txt\n"
+    )
+    return Response(content, mimetype='text/plain; charset=utf-8')
+
+
+@bp.route('/security.txt')
+def security_txt_redirect():
+    return redirect('/.well-known/security.txt', code=301)
 
 
 @bp.route('/robots.txt')
@@ -82,7 +99,7 @@ def combos_2xko():
     }
 
     list_special_2xko = {
-        "Sequence" : "combomaker/static/TWOXKO Notation PNGs/special/2XKO_Sequence_icon.png ",
+        "Sequence" : "combomaker/static/TWOXKO Notation PNGs/special/2XKO_Sequence_icon.png",
         "Tag" : "combomaker/static/TWOXKO Notation PNGs/special/2XKO_Tag_Input_icon.png",
     }
 

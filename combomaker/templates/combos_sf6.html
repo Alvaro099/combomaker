@@ -12,40 +12,29 @@
 {% block twitter_description %}Generador visual de combos de Street Fighter 6 en PNG.{% endblock %}
 
 {% block content %}
-<div class="kbd-game-section" id="kbd-sf6" >
-        <div class="kbd-header">
-          <div class="kbd-title-row">
-            <span class="kbd-game-badge">SF6</span>
-            <h1 class="kbd-title">TECLADO PARA STREET FIGHTER 6</h1>
-          </div>
-        </div>
-        <p class="kbd-seo-desc">Generador visual de combos para Street Fighter 6 (SF6): combina direcciones y botones oficiales de golpe y patada para exportar en PNG.</p>
-        <div class="kbd-layout" style="margin-top:1.5rem;">
-          <div class="kbd-block">
-            <p class="kbd-block-label">MOVIMIENTO</p>
-            <div class="kbd-grid dir-grid" id="dir-grid-sf6"></div>
-          </div>
-          <div class="kbd-sep"></div>
-          <div class="kbd-block">
-            <p class="kbd-block-label">BOTONES</p>
-            <div class="kbd-grid btn-grid" id="btn-grid-sf6"></div>
-          </div>
-        </div>
-        <div class="kbd-footer" style="margin-top:1rem;">
-          <button class="kbd-action-btn secondary" onclick="clearLast()">⌫ Borrar último</button>
-          <button class="kbd-action-btn secondary" onclick="clearAll()">⌧ Limpiar</button>
-          <button class="kbd-action-btn secondary" onclick="exportCombo()"
-            style="border-color: var(--accent); color: var(--accent); padding: 0.4rem 0.8rem; font-size: 0.7rem;">
-            ⭳ Exportar PNG
-          </button>
-        </div>
-      </div>
-
-      
-{% endblock %}
-
-{% block scripts %}
-<script>
-  renderKeyboard('sf6');
-</script>
+<div class="kbd-game-section" id="kbd-sf6" data-game="sf6">
+  <div class="kbd-header">
+    <div class="kbd-title-row">
+      <span class="kbd-game-badge">SF6</span>
+      <h1 class="kbd-title">TECLADO PARA STREET FIGHTER 6</h1>
+    </div>
+  </div>
+  <p class="kbd-seo-desc">Generador visual de combos para Street Fighter 6 (SF6): combina direcciones y botones oficiales de golpe y patada para exportar en PNG.</p>
+  <div class="kbd-layout">
+    <div class="kbd-block">
+      <p class="kbd-block-label">MOVIMIENTO</p>
+      <div class="kbd-grid dir-grid" id="dir-grid-sf6"></div>
+    </div>
+    <div class="kbd-sep"></div>
+    <div class="kbd-block">
+      <p class="kbd-block-label">BOTONES</p>
+      <div class="kbd-grid btn-grid" id="btn-grid-sf6"></div>
+    </div>
+  </div>
+  <div class="kbd-footer">
+    <button type="button" class="kbd-action-btn secondary" data-action="clear-last">⌫ Borrar último</button>
+    <button type="button" class="kbd-action-btn secondary" data-action="clear-all">⌧ Limpiar</button>
+    <button type="button" class="kbd-action-btn secondary kbd-export-btn" data-action="export-combo">⭳ Exportar PNG</button>
+  </div>
+</div>
 {% endblock %}

@@ -12,7 +12,7 @@
 {% block twitter_description %}Generador visual de combos para Guilty Gear -Strive- en PNG.{% endblock %}
 
 {% block content %}
-<div class="kbd-game-section" id="kbd-ggst">
+<div class="kbd-game-section" id="kbd-ggst" data-game="ggst">
   <div class="kbd-header">
     <div class="kbd-title-row">
       <span class="kbd-game-badge">GGST</span>
@@ -20,7 +20,7 @@
     </div>
   </div>
   <p class="kbd-seo-desc">Generador visual de combos para Guilty Gear -Strive- (GGST) con botones P, K, S, H, D y comandos de movimiento numpad.</p>
-  <div class="kbd-layout" style="margin-top:1.5rem;">
+  <div class="kbd-layout">
     <div class="kbd-block">
       <p class="kbd-block-label">MOVIMIENTO</p>
       <div class="kbd-grid dir-grid" id="dir-grid-ggst"></div>
@@ -31,20 +31,10 @@
       <div class="kbd-grid btn-grid" id="btn-grid-ggst"></div>
     </div>
   </div>
-  <div class="kbd-footer" style="margin-top:1rem;">
-    <button class="kbd-action-btn secondary" onclick="clearLast()">⌫ Borrar último</button>
-    <button class="kbd-action-btn secondary" onclick="clearAll()">⌧ Limpiar</button>
-    <button class="kbd-action-btn secondary" onclick="exportCombo()"
-      style="border-color: var(--accent); color: var(--accent); padding: 0.4rem 0.8rem; font-size: 0.7rem;">
-      ⭳ Exportar PNG
-    </button>
+  <div class="kbd-footer">
+    <button type="button" class="kbd-action-btn secondary" data-action="clear-last">⌫ Borrar último</button>
+    <button type="button" class="kbd-action-btn secondary" data-action="clear-all">⌧ Limpiar</button>
+    <button type="button" class="kbd-action-btn secondary kbd-export-btn" data-action="export-combo">⭳ Exportar PNG</button>
   </div>
 </div>
-
-{% endblock %}
-
-{% block scripts %}
-<script>
-  renderKeyboard('ggst');
-</script>
 {% endblock %}

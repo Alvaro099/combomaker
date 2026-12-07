@@ -12,38 +12,29 @@
 {% block twitter_description %}Generador visual de combos para Dragon Ball FighterZ en PNG.{% endblock %}
 
 {% block content %}
-<div class="kbd-game-section" id="kbd-dbfz" >
-        <div class="kbd-header">
-          <div class="kbd-title-row">
-            <span class="kbd-game-badge">DBFZ</span>
-            <h1 class="kbd-title">TECLADO PARA DRAGON BALL FIGHTERZ</h1>
-          </div>
-        </div>
-        <p class="kbd-seo-desc">Generador visual de combos para Dragon Ball FighterZ (DBFZ): combina botones L, M, H, S, Assists A1/A2 y direcciones en formato PNG.</p>
-        <div class="kbd-layout" style="margin-top:1.5rem;">
-          <div class="kbd-block">
-            <p class="kbd-block-label">MOVIMIENTO</p>
-            <div class="kbd-grid dir-grid" id="dir-grid-dbfz"></div>
-          </div>
-          <div class="kbd-sep"></div>
-          <div class="kbd-block">
-            <p class="kbd-block-label">BOTONES</p>
-            <div class="kbd-grid btn-grid" id="btn-grid-dbfz"></div>
-          </div>
-        </div>
-        <div class="kbd-footer" style="margin-top:1rem;">
-          <button class="kbd-action-btn secondary" onclick="clearLast()">⌫ Borrar último</button>
-          <button class="kbd-action-btn secondary" onclick="clearAll()">⌧ Limpiar</button>
-          <button class="kbd-action-btn secondary" onclick="exportCombo()"
-            style="border-color: var(--accent); color: var(--accent); padding: 0.4rem 0.8rem; font-size: 0.7rem;">
-            ⭳ Exportar PNG
-          </button>
-        </div>
-      </div>
-{% endblock %}
-
-{% block scripts %}
-<script>
-  renderKeyboard('dbfz');
-</script>
+<div class="kbd-game-section" id="kbd-dbfz" data-game="dbfz">
+  <div class="kbd-header">
+    <div class="kbd-title-row">
+      <span class="kbd-game-badge">DBFZ</span>
+      <h1 class="kbd-title">TECLADO PARA DRAGON BALL FIGHTERZ</h1>
+    </div>
+  </div>
+  <p class="kbd-seo-desc">Generador visual de combos para Dragon Ball FighterZ (DBFZ): combina botones L, M, H, S, Assists A1/A2 y direcciones en formato PNG.</p>
+  <div class="kbd-layout">
+    <div class="kbd-block">
+      <p class="kbd-block-label">MOVIMIENTO</p>
+      <div class="kbd-grid dir-grid" id="dir-grid-dbfz"></div>
+    </div>
+    <div class="kbd-sep"></div>
+    <div class="kbd-block">
+      <p class="kbd-block-label">BOTONES</p>
+      <div class="kbd-grid btn-grid" id="btn-grid-dbfz"></div>
+    </div>
+  </div>
+  <div class="kbd-footer">
+    <button type="button" class="kbd-action-btn secondary" data-action="clear-last">⌫ Borrar último</button>
+    <button type="button" class="kbd-action-btn secondary" data-action="clear-all">⌧ Limpiar</button>
+    <button type="button" class="kbd-action-btn secondary kbd-export-btn" data-action="export-combo">⭳ Exportar PNG</button>
+  </div>
+</div>
 {% endblock %}
