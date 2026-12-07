@@ -1,11 +1,18 @@
 {% extends "base.html" %}
 
+{% block page_title %}Combo Maker | Generador de Notación Visual para Fighting Games{% endblock %}
+{% block page_description %}Genera, visualiza y exporta combos de Street Fighter 6, Tekken 8, 2XKO, Guilty Gear Strive, Dragon Ball FighterZ, KOF XV y Fatal Fury con iconografía gráfica oficial para Discord, X y streams.{% endblock %}
+{% block canonical_url %}{{ site_url }}/{% endblock %}
+{% block og_url %}{{ site_url }}/{% endblock %}
+{% block twitter_url %}{{ site_url }}/{% endblock %}
+
 {% block editor_preview %}{% endblock %}
 
 {% block content %}
 <div class="hub-container">
   <!-- Hero Section -->
   <section class="hub-hero">
+    <span class="hub-pill">COMBO MAKER · FGC NOTATION SUITE</span>
     <h1 class="hub-title">ELIGE TU JUEGO Y ARMA TU COMBO</h1>
     <p class="hub-subtitle">
       Genera secuencias con la iconografía visual oficial de cada franquicia, edita libremente cada input y copia o exporta tarjetas de combo en alta resolución para Discord, X y directos.
@@ -194,7 +201,7 @@
     font-family: var(--mono);
     font-size: 0.75rem;
     font-weight: 600;
-    color: var(--accent-hover);
+    color: #93C5FD;
     background: var(--surface2);
     border: 1px solid var(--border);
     padding: 0.35rem 0.9rem;
