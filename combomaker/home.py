@@ -1,6 +1,51 @@
-from flask import Blueprint, render_template
+import os
+from flask import Blueprint, Response, render_template
 
 bp = Blueprint('home', __name__)
+
+SITE_URL = os.environ.get('SITE_URL', 'https://combomaker-ecru.vercel.app').rstrip('/')
+
+
+@bp.route('/robots.txt')
+def robots_txt():
+    content = (
+        "User-agent: *\n"
+        "Allow: /\n\n"
+        f"Sitemap: {SITE_URL}/sitemap.xml\n"
+    )
+    return Response(content, mimetype='text/plain; charset=utf-8')
+
+
+@bp.route('/sitemap.xml')
+def sitemap_xml():
+    pages = [
+        ('/', 'weekly', '1.0'),
+        ('/combos/sf6', 'weekly', '0.9'),
+        ('/combos/tekken', 'weekly', '0.9'),
+        ('/combos/2xko', 'weekly', '0.9'),
+        ('/combos/ggst', 'weekly', '0.9'),
+        ('/combos/dbfz', 'monthly', '0.8'),
+        ('/combos/kofxv', 'monthly', '0.8'),
+        ('/combos/fatal_fury', 'monthly', '0.8'),
+        ('/combos/animefg', 'monthly', '0.8'),
+        ('/combos/generico', 'monthly', '0.8'),
+    ]
+    urls_xml = "\n".join(
+        f"  <url>\n"
+        f"    <loc>{SITE_URL}{path}</loc>\n"
+        f"    <changefreq>{changefreq}</changefreq>\n"
+        f"    <priority>{priority}</priority>\n"
+        f"  </url>"
+        for path, changefreq, priority in pages
+    )
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{urls_xml}\n"
+        "</urlset>\n"
+    )
+    return Response(xml, mimetype='application/xml; charset=utf-8')
+
 
 @bp.route('/')
 def index():
